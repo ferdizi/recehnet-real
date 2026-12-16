@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecehNet Real — Fiber testnet node</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#3fb950;--warn:#d29922}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text)}
+  main{max-width:820px;margin:auto;padding:28px 20px 48px}
+  h1{margin:0 0 4px} h1 span{color:var(--accent)} .sub{color:var(--muted);line-height:1.5}
+  .badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:2px 10px;font-size:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:0} .muted{color:var(--muted)}
+  code{word-break:break-all;background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:10px;display:block;font-size:13px;margin:8px 0}
+  button{background:var(--accent);color:#04160a;font-weight:700;border:0;border-radius:10px;padding:12px 16px;cursor:pointer;margin:6px 6px 0 0}
+  button:disabled{opacity:.45;cursor:default} button.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  input,textarea{width:100%;background:#0d1117;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px;font-family:monospace}
+  #log{white-space:pre-wrap;font-family:monospace;font-size:12px;color:var(--muted);max-height:320px;overflow:auto}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Receh<span>Net</span> Real</h1>
+  <p class="sub">Real Fiber node in the browser (WASM, testnet Pudge). Role: <b id="roleLabel"></b>.
+  Switch role: <a href="?role=merchant">merchant</a> · <a href="?role=customer">customer</a>.
+  Identity keys persist in this browser profile, so the funding address survives refresh.
+  Testnet only, never send mainnet funds.</p>
+  <span class="badge">REAL TESTNET MODE</span>
+
+  <section class="card">
+    <div class="row"><span>Node status</span><b id="status">not started</b></div>
+    <div class="row"><span>Node pubkey</span><b id="pubkey">-</b></div>
+    <div class="row"><span>Peers</span><b id="peers">-</b></div>
+    <div class="row"><span>Channels</span><b id="channels">-</b></div>
+    <p class="muted">Testnet CKB funding address (faucet target, min 562 CKB, target 700+):</p>
+    <code id="address">start the node to derive the address</code>
+    <div class="row"><span>Balance (testnet CKB)</span><b id="balance">-</b></div>
+    <button id="start">Start node</button>
+    <button id="connect" class="ghost" disabled>Connect bottle peer</button>
+    <button id="refresh" class="ghost" disabled>Refresh state</button>
+    <button id="openChannel" class="ghost" disabled>Open channel 500 CKB to bottle</button>
+  </section>
+
+  <section class="card" id="merchantCard">
+    <h2>Merchant: create invoice</h2>
+    <label class="muted">Amount (testnet CKB)</label>
+    <input id="amount" value="1">
+    <button id="invoice" disabled>Create real fibt invoice</button>
+    <code id="invoiceOut">-</code>
+    <div class="row"><span>Invoice status</span><b id="invoiceStatus">-</b></div>
+  </section>
+
+  <section class="card" id="customerCard">
+    <h2>Customer: pay invoice</h2>
+    <textarea id="payInput" rows="3" placeholder="Paste fibt... invoice"></textarea>
+    <button id="pay" disabled>Pay invoice</button>
+    <div class="row"><span>Payment status</span><b id="payStatus">-</b></div>
+  </section>
+
+  <section class="card"><h2>Log</h2><div id="log"></div></section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
